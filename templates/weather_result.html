@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Weather AI | {{ city }} Results{% endblock %}
+
+{% block content %}
+<div class="row g-5">
+    <!-- Current Weather Overview -->
+    <div class="col-lg-5 animate-up">
+        <div class="glass-panel p-5 text-center h-100 position-relative overflow-hidden">
+            <div class="position-absolute top-0 start-0 w-100 h-100 pointer-events-none opacity-25">
+                <i class="text-accent-primary position-absolute" data-weather="{{ (weather.weather|default([{}]))[0].get('main') }}" style="font-size: 15rem; bottom: -2rem; right: -2rem;"></i>
+            </div>
+            
+            <div class="position-relative z-1">
+                <div class="mb-4">
+                    <span class="badge bg-primary px-3 py-2 rounded-pill small mb-2 text-uppercase fw-800">Live Data</span>
+                    <h2 class="display-5 fw-900 mb-0">{{ city }}</h2>
+                    <p class="text-secondary">{{ (weather.sys|default({})).get('country', 'N/A') }}</p>
+                </div>
+                
+                <div class="hero-temp my-4">
+                    {{ (weather.main|default({})).get('temp', 0)|round|int }}°
+                </div>
+                
+                <h4 class="text-white mb-4 text-capitalize d-flex align-items-center justify-content-center gap-4">
+                    <i class="display-3" data-weather="{{ (weather.weather|default([{}]))[0].get('main') }}"></i>
+                    {{ (weather.weather|default([{}]))[0].get('description', 'No description') }}
+                </h4>
+                
+                <div class="weather-stats mt-5">
+                    <div class="stat-item glass-panel border-0">
+                        <i class="fas fa-temperature-empty text-accent-primary mb-2"></i>
+                        <span class="stat-label">Feels Like</span>
+                        <span class="stat-value text-white">{{ (weather.main|default({})).get('feels_like', 0)|round|int }}°</span>
+                    </div>
+                    <div class="stat-item glass-panel border-0">
+                        <i class="fas fa-droplet text-accent-secondary mb-2"></i>
+                        <span class="stat-label">Humidity</span>
+                        <span class="stat-value text-white">{{ (weather.main|default({})).get('humidity', 0) }}%</span>
+                    </div>
+                    <div class="stat-item glass-panel border-0">
+                        <i class="fas fa-wind text-accent-tertiary mb-2"></i>
+                        <span class="stat-label">Wind</span>
+                        <span class="stat-value text-white">{{ (weather.wind|default({})).get('speed', 0) }} <small>m/s</small></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- AI Analysis Section -->
+    <div class="col-lg-7 animate-up delay-1">
+        <div class="glass-panel p-5 h-100">
+            <div class="ai-badge">Expert AI Assistant</div>
+            <h3 class="display-6 fw-800 mb-4">Deep Analytics</h3>
+            
+            <div class="ai-content mt-4 shadow-inner">
+                <p class="lead text-white lh-base">
+                    {{ ai_analysis|replace('\n', '<br>')|safe }}
+                </p>
+            </div>
+            
+            <div class="mt-5 d-flex gap-3">
+                <a href="{{ url_for('weather') }}" class="btn btn-outline-light px-4 py-3">New Analysis</a>
+                <a href="{{ url_for('forecast') }}" class="btn btn-primary px-4 py-3">View Forecast</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Data Grid -->
+<div class="row pt-5 mt-5 g-4 animate-up delay-2">
+    <div class="col-md-3">
+        <div class="glass-panel p-4 text-center">
+            <i class="fas fa-eye text-accent-primary mb-3 fs-3"></i>
+            <p class="text-secondary small mb-1">Visibility</p>
+            <h5 class="fw-800">{{ (weather.get('visibility', 0) / 1000)|round(1) }} km</h5>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-panel p-4 text-center">
+            <i class="fas fa-gauge-high text-accent-secondary mb-3 fs-3"></i>
+            <p class="text-secondary small mb-1">Pressure</p>
+            <h5 class="fw-800">{{ weather['main']['pressure'] }} hPa</h5>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-panel p-4 text-center">
+            <i class="fas fa-sun text-warning mb-3 fs-3"></i>
+            <p class="text-secondary small mb-1">Clouds</p>
+            <h5 class="fw-800">{{ weather['clouds']['all'] }}%</h5>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-panel p-4 text-center">
+            <i class="fas fa-location-arrow text-accent-tertiary mb-3 fs-3"></i>
+            <p class="text-secondary small mb-1">Coordinates</p>
+            <h5 class="fw-800 small">{{ (weather.coord|default({})).get('lat', 0) }}, {{ (weather.coord|default({})).get('lon', 0) }}</h5>
+        </div>
+    </div>
+</div>
+{% endblock %}

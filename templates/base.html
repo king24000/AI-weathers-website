@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Weather AI | Premium Forecast{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Advanced Floating Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container px-4 py-2">
+            <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}">
+                <div class="logo-icon-bg me-2">
+                    <i class="fas fa-cloud-bolt text-accent-primary"></i>
+                </div>
+                <span>Weather AI</span>
+            </a>
+            
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars-staggered text-white"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == url_for('index') %}active{% endif %}" href="{{ url_for('index') }}">Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == url_for('weather') %}active{% endif %}" href="{{ url_for('weather') }}">Live</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == url_for('forecast') %}active{% endif %}" href="{{ url_for('forecast') }}">Forecast</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == url_for('compare') %}active{% endif %}" href="{{ url_for('compare') }}">Compare</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="{{ url_for('weather') }}" class="btn btn-primary px-4">Analyze Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <!-- Flash Messages -->
+        <div class="container mb-4">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert glass-panel border-0 text-white alert-dismissible fade show animate-up" role="alert" style="background: rgba(0,0,0,0.4)">
+                            <div class="d-flex align-items-center">
+                                <i class="fas {% if category == 'error' %}fa-circle-exclamation text-danger{% else %}fa-circle-check text-success{% endif %} me-3 fs-5"></i>
+                                <span>{{ message }}</span>
+                            </div>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Advanced Multi-column Footer -->
+    <footer class="footer-advanced mt-5">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Brand & Description -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-logo-section">
+                        <h4 class="fw-900 text-white mb-4">
+                            <i class="fas fa-cloud-bolt text-accent-primary me-2"></i>Weather <span class="text-accent-primary">AI</span>
+                        </h4>
+                        <p class="text-secondary mb-4 lh-lg">
+                            Next-generation atmospheric intelligence combining DeepSeek global AI modeling with high-precision hyper-local weather telemetry.
+                        </p>
+                        <div class="social-group">
+                            <a href="#" class="social-pill"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-pill"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-pill"><i class="fab fa-discord"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-4 col-md-6 col-6">
+                    <h5 class="footer-link-heading">Platform</h5>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('index') }}">Overview</a></li>
+                        <li><a href="{{ url_for('weather') }}">Live Data</a></li>
+                        <li><a href="{{ url_for('forecast') }}">5-Day Forecast</a></li>
+                        <li><a href="{{ url_for('compare') }}">City Compare</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="footer-link-heading">Stay Updated</h5>
+                    <p class="text-secondary small mb-4">Join our intelligence network for weekly climate insights.</p>
+                    <div class="newsletter-box">
+                        <div class="input-group mb-0">
+                            <input type="email" class="form-control newsletter-input" placeholder="Email address">
+                            <button class="btn btn-primary" type="button"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-5 border-white border-opacity-10">
+
+            <div class="row align-items-center pb-4">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-secondary extra-small mb-0 opacity-50">&copy; <span id="currentYear"></span> Weather AI Intelligence. Built with Passion.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item mx-2"><a href="#" class="text-secondary extra-small text-decoration-none">Privacy</a></li>
+                        <li class="list-inline-item mx-2"><a href="#" class="text-secondary extra-small text-decoration-none">Terms</a></li>
+                        <li class="list-inline-item mx-2"><a href="#" class="text-secondary extra-small text-decoration-none">API</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

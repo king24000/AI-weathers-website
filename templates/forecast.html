@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Weather AI | Forecast Search{% endblock %}
+
+{% block content %}
+<div class="row min-vh-75 align-items-center justify-content-center">
+    <div class="col-lg-6 animate-up">
+        <div class="glass-panel p-5 text-center">
+            <div class="mb-5">
+                <i class="fas fa-calendar-days text-accent-secondary fs-1 mb-4 shadow-sm"></i>
+                <h2 class="display-5 fw-800 mb-3">Future Weather</h2>
+                <p class="text-secondary mb-0">Get a detailed 7-day weather forecast for any city.</p>
+            </div>
+            
+            <form action="{{ url_for('forecast') }}" method="POST">
+                <div class="input-group mb-4">
+                    <span class="input-group-text bg-transparent border-0 text-secondary ps-4">
+                        <i class="fas fa-search-location"></i>
+                    </span>
+                    <input type="text" name="city" class="form-control ps-2 py-4" placeholder="London, Paris, Tokyo..." required>
+                </div>
+
+                <div class="mb-4 text-start mt-4">
+                    <label class="form-label text-white small fw-600 mb-2">Forecast Duration (Days)</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for i in range(1, 8) %}
+                        <div class="flex-grow-1" style="min-width: 45px;">
+                            <input type="radio" class="btn-check" name="days" id="day{{ i }}" value="{{ i }}" {% if i == 7 %}checked{% endif %}>
+                            <label class="btn btn-outline-light w-100 py-3 px-0 small" for="day{{ i }}">{{ i }}d</label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100 py-4 fs-5 mt-2">Generate Report</button>
+            </form>
+            
+            <div class="mt-4 pt-3 border-top border-secondary opacity-10"></div>
+            <p class="mt-3 text-secondary small">Real-time data aggregation across 150+ sources</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

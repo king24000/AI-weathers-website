@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}Weather AI | Comparison Result{% endblock %}
+
+{% block content %}
+<div class="row min-vh-75 g-5 align-items-center">
+    <!-- City 1 -->
+    <div class="col-lg-5 animate-up">
+        <div class="glass-panel p-5 text-center position-relative h-100 border-opacity-50 border-primary">
+            <span class="badge bg-primary px-3 py-2 rounded-pill small mb-4 text-uppercase fw-800">Primary Selection</span>
+            <h2 class="display-5 fw-900 mb-0">{{ city1 }}</h2>
+            <p class="text-secondary">{{ (weather1.sys|default({})).get('country', 'N/A') }}</p>
+            
+            <div class="my-3">
+                <i class="display-3 text-accent-primary" data-weather="{{ (weather1.weather|default([{}]))[0].get('main') }}"></i>
+            </div>
+            
+            <div class="hero-temp my-4 gradient-text" style="background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                {{ (weather1.main|default({})).get('temp', 0)|round|int }}°
+            </div>
+            
+            <h4 class="text-white mb-5 text-capitalize text-opacity-75">
+                {{ (weather1.weather|default([{}]))[0].get('description', 'No description') }}
+            </h4>
+            
+            <div class="row g-3">
+                <div class="col-4">
+                    <div class="glass-panel border-0 p-3 h-100">
+                        <i class="fas fa-droplet text-accent-primary mb-2"></i>
+                        <span class="d-block text-secondary extra-small">Hum</span>
+                        <span class="fw-800 text-white">{{ weather1.get('main', {}).get('humidity', 0) }}%</span>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="glass-panel border-0 p-3 h-100">
+                        <i class="fas fa-wind text-accent-secondary mb-2"></i>
+                        <span class="d-block text-secondary extra-small">Wind</span>
+                        <span class="fw-800 text-white">{{ weather1.get('wind', {}).get('speed', 0) }}</span>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="glass-panel border-0 p-3 h-100">
+                        <i class="fas fa-eye text-accent-tertiary mb-2"></i>
+                        <span class="d-block text-secondary extra-small">Vis</span>
+                        <span class="fw-800 text-white">{{ (weather1.get('visibility', 0)/1000)|round|int }}k</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- VS Badge -->
+    <div class="col-lg-2 text-center py-5 py-lg-0 animate-up">
+        <div class="glass-panel d-inline-block px-4 py-3 border-white border-opacity-25 shadow-lg rounded-circle">
+            <h1 class="display-6 fw-900 mb-0 text-white opacity-25">VS</h1>
+        </div>
+    </div>
+    
+    <!-- City 2 -->
+    <div class="col-lg-5 animate-up">
+        <div class="glass-panel p-5 text-center position-relative h-100 border-opacity-50 border-secondary">
+            <span class="badge bg-secondary px-3 py-2 rounded-pill small mb-4 text-uppercase fw-800">Secondary Selection</span>
+            <h2 class="display-5 fw-900 mb-0">{{ city2 }}</h2>
+            <p class="text-secondary">{{ (weather2.sys|default({})).get('country', 'N/A') }}</p>
+            
+            <div class="my-3">
+                <i class="display-3 text-accent-secondary" data-weather="{{ (weather2.weather|default([{}]))[0].get('main') }}"></i>
+            </div>
+            
+            <div class="hero-temp my-4 gradient-text" style="background: linear-gradient(to right, var(--accent-secondary), var(--accent-tertiary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                {{ (weather2.main|default({})).get('temp', 0)|round|int }}°
+            </div>
+            
+            <h4 class="text-white mb-5 text-capitalize text-opacity-75">
+                {{ (weather2.weather|default([{}]))[0].get('description', 'No description') }}
+            </h4>
+            
+            <div class="row g-3">
+                <div class="col-4">
+                    <div class="glass-panel border-0 p-3 h-100">
+                        <i class="fas fa-droplet text-accent-primary mb-2"></i>
+                        <span class="d-block text-secondary extra-small">Hum</span>
+                        <span class="fw-800 text-white">{{ weather2.get('main', {}).get('humidity', 0) }}%</span>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="glass-panel border-0 p-3 h-100">
+                        <i class="fas fa-wind text-accent-secondary mb-2"></i>
+                        <span class="d-block text-secondary extra-small">Wind</span>
+                        <span class="fw-800 text-white">{{ weather2.get('wind', {}).get('speed', 0) }}</span>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="glass-panel border-0 p-3 h-100">
+                        <i class="fas fa-eye text-accent-tertiary mb-2"></i>
+                        <span class="d-block text-secondary extra-small">Vis</span>
+                        <span class="fw-800 text-white">{{ (weather2.get('visibility', 0)/1000)|round|int }}k</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Comparison Insight -->
+<div class="row mt-5 pt-4 animate-up delay-1">
+    <div class="col-12">
+        <div class="glass-panel p-5 border-primary border-opacity-25 shadow-lg">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="ai-pulse"></div>
+                <h4 class="fw-900 mb-0">AI Comparison Insight</h4>
+            </div>
+            <div class="ai-text lead lh-lg text-white text-opacity-90">
+                {% if ai_analysis %}
+                    {{ ai_analysis|replace('\n', '<br>')|safe }}
+                {% else %}
+                    <span class="text-secondary opacity-50 italic">AI Assistant is analyzing the atmospheric differences...</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-5 pt-4 animate-up delay-2">
+    <a href="{{ url_for('compare') }}" class="btn btn-outline-light px-5 py-3 fs-5">Reset Comparison</a>
+</div>
+{% endblock %}
